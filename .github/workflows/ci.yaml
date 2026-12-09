@@ -1,4 +1,4 @@
-name: Wisecow CI Pipeline
+name: Wisecow CI/CD Pipeline
 
 on:
   push:
@@ -8,6 +8,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: wisecow-production
+  cancel-in-progress: false
 
 jobs:
   build-and-push:
@@ -34,3 +38,24 @@ jobs:
           tags: |
             strsau/wisecow:latest
             strsau/wisecow:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, wisecow-cd]
+
+    steps:
+      - name: Check Kubernetes connection
+        run: kubectl --context=minikube get nodes
+
+      - name: Deploy new Docker image
+        run: |
+          kubectl --context=minikube set image deployment/wisecow-deployment \
+            wisecow=strsau/wisecow:${{ github.sha }}
+
+      - name: Verify deployment
+        run: |
+          kubectl --context=minikube rollout status deployment/wisecow-deployment --timeout=180s
+
+      - name: Check running pods
+        run: kubectl --context=minikube get pods -l app=wisecow
