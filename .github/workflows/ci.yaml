@@ -41,7 +41,7 @@ jobs:
 
   deploy:
     needs: build-and-push
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_LOCAL_CD == 'true'
     runs-on: [self-hosted, linux, x64, wisecow-cd]
 
     steps:
