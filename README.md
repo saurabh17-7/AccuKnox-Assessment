@@ -250,6 +250,33 @@ Docker images while the deployment job is skipped.
 - NGINX Ingress configuration
 - TLS-enabled HTTPS communication
 
+
+
+---
+
+## Problem Statement 2 – Bash-Based Monitoring
+
+As part of the AccuKnox technical assessment, two additional monitoring solutions have been implemented using Bash scripting.
+
+### Objective 1 – System Health Monitor
+
+- CPU, memory and disk utilization monitoring
+- Running process monitoring
+- Configurable resource thresholds
+- Automatic alerts and log generation
+
+### Objective 4 – Application Health Checker
+
+- HTTP and HTTPS availability monitoring
+- Application UP/DOWN detection
+- Response time measurement
+- TLS certificate verification
+- Automatic logging and exit codes
+
+Both scripts have been tested using normal and failure scenarios, including the locally deployed Wisecow Kubernetes application.
+
+[View Problem Statement 2 – Documentation, Scripts and Test Results](problem-statement-2/README.md)
+
 ## Original Application
 
 https://github.com/nyrahul/wisecow
